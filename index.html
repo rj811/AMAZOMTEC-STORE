@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMAZOMTEC STORE - Online Shopping</title>
+  <meta name="description" content="Shop online at AMAZOMTEC STORE. Discover fashion, electronics, beauty and home products.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">AMAZOMTEC <span>STORE</span></div>
+  <div class="search">
+    <input type="search" id="search" placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+  <button class="cart" onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to AMAZOMTEC STORE</h1>
+  <p>Discover Amazing Products at Great Prices</p>
+  <a href="#products" class="shop-btn">Shop Now</a>
+</section>
+
+<section id="categories">
+  <h2>Shop by Category</h2>
+  <div class="categories">
+    <button onclick="filterCategory('All')">All Products</button>
+    <button onclick="filterCategory('Fashion')">Fashion</button>
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Beauty')">Beauty</button>
+    <button onclick="filterCategory('Home')">Home & Kitchen</button>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="product-grid" id="productList"></div>
+</section>
+
+<section id="about">
+  <h2>About AMAZOMTEC STORE</h2>
+  <p>Your destination for online shopping. Explore products
+  across multiple categories at one place.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: support@amazomtec.com</p>
+  <p>Online Shopping Made Easy!</p>
+</section>
+
+<footer>
+  <p>© 2026 AMAZOMTEC STORE. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
