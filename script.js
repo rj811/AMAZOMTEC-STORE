@@ -56,6 +56,7 @@ function displayProducts(list) {
       <h3>${product.name}</h3>
       <p>₹${product.price}</p>
       <button onclick="addToCart(${product.id})">
+      <button onclick="buyNow(${product.id})">Buy Now</button>
         Add to Cart
       </button>
     </div>
