@@ -116,10 +116,6 @@ function searchProducts() {
 
 displayProducts(products); 
 const products = [
-  {
-  id: 7,
-  name: "Men's T-Shirt",
-  category: "Fashion",
-  price: 499,
-  image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
-},
+
+{
+
