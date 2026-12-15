@@ -117,5 +117,62 @@ function searchProducts() {
 displayProducts(products); 
 
 
+async function buyNow(productId) {
+  const product = products.find(p => p.id === productId);
+
+  if (!product) {
+    alert("Product not found");
+    return;
+  }
+
+  const name = prompt("Enter your name:");
+  if (!name) return;
+
+  const phone = prompt("Enter 10 digit mobile number:");
+  if (!/^[0-9]{10}$/.test(phone || "")) {
+    alert("Enter valid mobile number");
+    return;
+  }
+
+  const email = prompt("Enter your email:");
+  if (!email) return;
+
+  try {
+    const response = await fetch(
+      "https://amazomtec-backend.onrender.com/api/create-order",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          amount: product.price,
+          name,
+          phone,
+          email
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Payment order failed");
+    }
+
+    const cashfree = Cashfree({
+      mode: "sandbox"
+    });
+
+    await cashfree.checkout({
+      paymentSessionId: data.payment_session_id,
+      redirectTarget: "_self"
+    });
+
+  } catch (error) {
+    alert("Payment Error: " + error.message);
+  }
+}
+
 
 
