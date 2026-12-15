@@ -115,7 +115,7 @@ function searchProducts() {
 }
 
 displayProducts(products); 
-const products = [
 
-{
+
+
 
