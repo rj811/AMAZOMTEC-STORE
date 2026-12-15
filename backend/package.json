@@ -1,0 +1,16 @@
+
+{
+  "name": "amazomtec-store-backend",
+  "version": "1.0.0",
+  "description": "AMAZOMTEC STORE Cashfree Payment Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "cashfree-pg": "^5.0.8",
+    "dotenv": "^16.4.7"
+  }
+}
