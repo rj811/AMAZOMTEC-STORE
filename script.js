@@ -1,5 +1,11 @@
 
-const products = [
+const products = [{
+    id: 7,
+    name: "Ayurvedic Combo Offer",
+    category: "Health",
+    price: 749,
+    image: "https://rj811.github.io/AMAZOMTEC-STORE/ayurvedic-combo.jpg"
+},
   {
     id: 1,
     name: "Smart Watch",
