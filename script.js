@@ -1,14 +1,12 @@
 
 const products = [
-  
   {
-  id: 1,
-  name: "Ayurvedic Combo Offer",
-  category: "Ayurvedic",
-  price: 749,
-  image: "images/product-combo.webp"
-},
-  
+    id: 1,
+    name: "Ayurvedic Combo Offer",
+    category: "Ayurvedic",
+    price: 749,
+    image: "images/product-combo.webp"
+  },
   {
     id: 2,
     name: "Wireless Headphones",
@@ -44,19 +42,19 @@ const products = [
     price: 899,
     image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
   }
-];{
-  id: 7,
-  name: "Ayurvedic Combo Offer",
-  category: "Ayurvedic",
-  price: 749,
-  image: "images/product-combo.webp"
-},
+];
 
 let cart = [];
 let currentCategory = "All";
 
 function displayProducts(list) {
   const container = document.getElementById("productList");
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = "<p>No products found.</p>";
+    return;
+  }
 
   container.innerHTML = list.map(product => `
     <div class="product-card">
@@ -64,22 +62,24 @@ function displayProducts(list) {
       <h3>${product.name}</h3>
       <p>₹${product.price}</p>
       <button onclick="addToCart(${product.id})">
-      <button onclick="buyNow(${product.id})">Buy Now</button>
         Add to Cart
+      </button>
+      <button onclick="buyNow(${product.id})">
+        Buy Now
       </button>
     </div>
   `).join("");
-
-  if (list.length === 0) {
-    container.innerHTML = "<p>No products found.</p>";
-  }
 }
 
 function addToCart(id) {
   const product = products.find(p => p.id === id);
+  if (!product) return;
+
   cart.push(product);
 
-  document.getElementById("cartCount").textContent = cart.length;
+  const count = document.getElementById("cartCount");
+  if (count) count.textContent = cart.length;
+
   alert(product.name + " added to cart!");
 }
 
@@ -103,84 +103,26 @@ function showCart() {
 
 function filterCategory(category) {
   currentCategory = category;
-
-  const filtered = category === "All"
-    ? products
-    : products.filter(p => p.category === category);
-
-  displayProducts(filtered);
+  searchProducts();
 }
 
 function searchProducts() {
-  const query = document.getElementById("search")
-    .value.toLowerCase();
+  const searchBox = document.getElementById("search");
+  const query = searchBox ? searchBox.value.toLowerCase() : "";
 
-  const filtered = products.filter(p =>
-    p.name.toLowerCase().includes(query) ||
-    p.category.toLowerCase().includes(query)
-  );
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      currentCategory === "All" ||
+      product.category === currentCategory;
+
+    const searchMatch =
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query);
+
+    return categoryMatch && searchMatch;
+  });
 
   displayProducts(filtered);
-}
-
-displayProducts(products); 
-
-
-async function buyNow(productId) {
-  const product = products.find(p => p.id === productId);
-
-  if (!product) {
-    alert("Product not found");
-    return;
-  }
-
-  const name = prompt("Enter your name:");
-  if (!name) return;
-
-  const phone = prompt("Enter 10 digit mobile number:");
-  if (!/^[0-9]{10}$/.test(phone || "")) {
-    alert("Enter valid mobile number");
-    return;
-  }
-
-  const email = prompt("Enter your email:");
-  if (!email) return;
-
-  try {
-    const response = await fetch(
-      "https://amazomtec-backend.onrender.com/api/create-order",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          amount: product.price,
-          name,
-          phone,
-          email
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Payment order failed");
-    }
-
-    const cashfree = Cashfree({
-      mode: "sandbox"
-    });
-
-    await cashfree.checkout({
-      paymentSessionId: data.payment_session_id,
-      redirectTarget: "_self"
-    });
-
-  } catch (error) {
-    alert("Payment Error: " + error.message);
-  }
 }
 
 async function buyNow(productId) {
@@ -194,23 +136,35 @@ async function buyNow(productId) {
   const name = prompt("Apna naam likhein:");
   if (!name) return;
 
-  const phone = prompt("Mobile number likhein:");
-  if (!phone) return;
+  const phone = prompt("10 digit mobile number likhein:");
+  if (!/^[0-9]{10}$/.test(phone || "")) {
+    alert("Sahi mobile number likhein");
+    return;
+  }
 
-  const email = prompt("Email likhein:");
+  const email = prompt("Email address likhein:");
   if (!email) return;
 
+  if (typeof Cashfree !== "function") {
+    alert("Cashfree SDK load nahi hua. Page refresh karein.");
+    return;
+  }
+
   try {
+    alert("Payment order ban raha hai. Kripya wait karein.");
+
     const response = await fetch(
       "https://amazomtec-backend.onrender.com/api/create-order",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           amount: product.price,
-          name,
-          phone,
-          email
+          name: name,
+          phone: phone,
+          email: email
         })
       }
     );
@@ -218,11 +172,14 @@ async function buyNow(productId) {
     const data = await response.json();
 
     if (!response.ok || !data.payment_session_id) {
-      alert(data.message || "Payment order nahi bana");
-      return;
+      throw new Error(
+        data.message || data.error || "Payment order nahi bana"
+      );
     }
 
-    const cashfree = Cashfree({ mode: "sandbox" });
+    const cashfree = Cashfree({
+      mode: "sandbox"
+    });
 
     await cashfree.checkout({
       paymentSessionId: data.payment_session_id,
@@ -230,7 +187,9 @@ async function buyNow(productId) {
     });
 
   } catch (error) {
-    alert("Payment error: " + error.message);
+    alert("Payment Error: " + error.message);
+    console.error(error);
   }
 }
 
+displayProducts(products);
