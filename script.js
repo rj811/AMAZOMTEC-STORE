@@ -1,11 +1,13 @@
 
 const products = [
   {
-    id: 1,
-    name: "Smart Watch",
-    category: "Electronics",
-    price: 990,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+  {
+  id: 1,
+  name: "Ayurvedic Combo Offer",
+  category: "Ayurvedic",
+  price: 749,
+  image: "images/product-combo.webp"
+},
   },
   {
     id: 2,
