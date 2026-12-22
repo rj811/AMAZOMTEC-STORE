@@ -1,6 +1,6 @@
 
 const products = [
-  {
+  
   {
   id: 1,
   name: "Ayurvedic Combo Offer",
@@ -8,7 +8,7 @@ const products = [
   price: 749,
   image: "images/product-combo.webp"
 },
-  },
+  
   {
     id: 2,
     name: "Wireless Headphones",
@@ -44,7 +44,13 @@ const products = [
     price: 899,
     image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
   }
-];
+];{
+  id: 7,
+  name: "Ayurvedic Combo Offer",
+  category: "Ayurvedic",
+  price: 749,
+  image: "images/product-combo.webp"
+},
 
 let cart = [];
 let currentCategory = "All";
