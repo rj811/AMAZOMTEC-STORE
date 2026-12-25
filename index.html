@@ -68,3 +68,70 @@
 <script src="script.js"></script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 300px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>AMAZOMTEC STORE</h1>
+
+<div class="product">
+    <h2>Mobile</h2>
+    <p>Price: ₹10000</p>
+    <button onclick="addToCart(10000)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <h2>Headphones</h2>
+    <p>Price: ₹2000</p>
+    <button onclick="addToCart(2000)">Add to Cart</button>
+</div>
+
+<h2>My Cart</h2>
+
+<p>Products: <span id="count">0</span></p>
+<p>Total: ₹<span id="total">0</span></p>
+
+<script>
+    let count = 0;
+    let total = 0;
+
+    function addToCart(price) {
+        count++;
+        total = total + price;
+
+        document.getElementById("count").innerText = count;
+        document.getElementById("total").innerText = total;
+    }
+</script>
+
+</body>
+</html>
