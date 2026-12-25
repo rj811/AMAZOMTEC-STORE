@@ -69,71 +69,53 @@
 </body>
 </html>
 
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Shopping Cart</title>
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            background: #f2f2f2;
-        }
-
-        .product {
-            background: white;
-            padding: 20px;
-            margin: 15px auto;
-            max-width: 300px;
-            border-radius: 10px;
-        }
-
-        button {
-            background: blue;
-            color: white;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
+    <title>Shopping Cart Total</title>
 </head>
-
 <body>
 
-<h1>AMAZOMTEC STORE</h1>
+    <h1>AMAZOMTEC STORE</h1>
 
-<div class="product">
-    <h2>Mobile</h2>
-    <p>Price: ₹10000</p>
-    <button onclick="addToCart(10000)">Add to Cart</button>
-</div>
+    <h2>Products</h2>
 
-<div class="product">
-    <h2>Headphones</h2>
-    <p>Price: ₹2000</p>
-    <button onclick="addToCart(2000)">Add to Cart</button>
-</div>
+    <div>
+        <h3>Mobile - ₹10000</h3>
+        <button onclick="addToCart(10000)">
+            Add to Cart
+        </button>
+    </div>
 
-<h2>My Cart</h2>
+    <div>
+        <h3>Headphones - ₹2000</h3>
+        <button onclick="addToCart(2000)">
+            Add to Cart
+        </button>
+    </div>
 
-<p>Products: <span id="count">0</span></p>
-<p>Total: ₹<span id="total">0</span></p>
+    <h2>My Cart</h2>
 
-<script>
-    let count = 0;
-    let total = 0;
+    <p>Cart Items: <span id="count">0</span></p>
 
-    function addToCart(price) {
-        count++;
-        total = total + price;
+    <h3>Total Price: ₹<span id="total">0</span></h3>
 
-        document.getElementById("count").innerText = count;
-        document.getElementById("total").innerText = total;
-    }
-</script>
+    <script>
+        let count = 0;
+        let total = 0;
+
+        function addToCart(price) {
+
+            count = count + 1;
+            total = total + price;
+
+            document.getElementById("count").innerText = count;
+
+            document.getElementById("total").innerText = total;
+        }
+    </script>
 
 </body>
 </html>
-
 
